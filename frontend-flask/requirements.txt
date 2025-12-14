@@ -1,0 +1,3 @@
+Flask
+requests
+gunicorn # Used for a more robust production-like container

@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-express-deployment
+  labels:
+    app: mongo-express
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongo-express
+  template:
+    metadata:
+      labels:
+        app: mongo-express
+    spec:
+      containers:
+      - name: mongo-express-container
+        image: mongo-express:0.54
+        ports:
+        - containerPort: 8081 # Default port for mongo-express
+        env:
+        # Mongo-Express connection details
+        - name: ME_CONFIG_MONGODB_SERVER
+          value: "mongo-service" # The ClusterIP service name of MongoDB
+        - name: ME_CONFIG_MONGODB_PORT
+          value: "27017"
+        - name: ME_CONFIG_BASICAUTH_USERNAME
+          value: "user"
+        - name: ME_CONFIG_BASICAUTH_PASSWORD
+          value: "pass"

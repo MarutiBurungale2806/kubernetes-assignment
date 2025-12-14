@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: express-backend-deployment
+  labels:
+    app: express-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: express-backend
+  template:
+    metadata:
+      labels:
+        app: express-backend
+    spec:
+      containers:
+      - name: express-backend-container
+        # --- CRITICAL CHANGE HERE ---
+        image: express-backend:v1 # UPDATED: Matches the image built into Minikube's Docker daemon.
+        imagePullPolicy: Never
+        # --- END OF CHANGE ---
+        
+        # NEW ENV VARIABLES FOR MONGODB
+        env:
+        - name: MONGO_SERVICE_HOST
+          value: "mongo-service"
+        - name: MONGO_SERVICE_PORT
+          value: "27017"
+        # (Assuming you also have ports and resources defined here)
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "128Mi"
+          requests:
+            cpu: "500m"
+            memory: "128Mi"
